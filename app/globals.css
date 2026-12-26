@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white text-slate-900 antialiased;
+  }
+}
+
+@layer components {
+  .card {
+    @apply w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8;
+  }
+
+  .input {
+    @apply h-11 w-full rounded-lg border border-slate-300 px-3 text-base outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20;
+  }
+
+  .btn-primary {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 text-base font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-ghost {
+    @apply inline-flex h-9 items-center justify-center rounded-lg border border-slate-300 px-4 text-sm font-medium text-slate-700 transition hover:border-blue-600 hover:text-blue-700;
+  }
+}
+/* ===========================================================
+   Chat theme + texture system
+   Add this file's contents to the END of your global stylesheet
+   (e.g. app/globals.css), after your existing Tailwind imports.
+   =========================================================== */
+
+/* ---------- Color themes ---------- */
+:root,
+[data-theme="light"] {
+  --chat-bg: #f7f7f8;
+  --chat-panel: #ffffff;
+  --chat-text: #1f2937;
+  --chat-muted: #6b7280;
+  --chat-border: #e5e7eb;
+  --chat-bubble-user: #1e3a5f;
+  --chat-bubble-user-text: #ffffff;
+  --chat-bubble-bot: #eef1f5;
+  --chat-bubble-bot-text: #1f2937;
+}
+
+[data-theme="dark"] {
+  --chat-bg: #0f1115;
+  --chat-panel: #1a1d23;
+  --chat-text: #e5e7eb;
+  --chat-muted: #9ca3af;
+  --chat-border: #2a2e37;
+  --chat-bubble-user: #2d5586;
+  --chat-bubble-user-text: #ffffff;
+  --chat-bubble-bot: #242a32;
+  --chat-bubble-bot-text: #e5e7eb;
+}
+
+[data-theme="sepia"] {
+  --chat-bg: #f4ecd8;
+  --chat-panel: #fbf4e4;
+  --chat-text: #3b2f22;
+  --chat-muted: #8a7257;
+  --chat-border: #e3d5b8;
+  --chat-bubble-user: #6b4a2f;
+  --chat-bubble-user-text: #fbf4e4;
+  --chat-bubble-bot: #ecdfc4;
+  --chat-bubble-bot-text: #3b2f22;
+}
+
+/* Apply the theme variables to your page/body background.
+   Adjust the selector to match your actual chat container class. */
+body {
+  background-color: var(--chat-bg);
+  color: var(--chat-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ---------- Background textures ---------- */
+/* Each texture is applied to <body>, layered under your existing content. */
+
+[data-texture="none"] body,
+body {
+  background-image: none;
+}
+
+[data-texture="paper"] body {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.015),
+      rgba(0, 0, 0, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  background-color: var(--chat-bg);
+}
+
+[data-texture="dots"] body {
+  background-image: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+  background-color: var(--chat-bg);
+}
+
+[data-texture="gradient"] body {
+  background-image: linear-gradient(
+    135deg,
+    var(--chat-bg) 0%,
+    var(--chat-bubble-bot) 100%
+  );
+}
+
+[data-texture="campus"] body {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)),
+    url("/campus-background.jpg.jpeg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+[data-theme="dark"][data-texture="campus"] body {
+  background-image:
+    linear-gradient(rgba(15, 17, 21, 0.85), rgba(15, 17, 21, 0.85)),
+    url("/campus-background.jpg.jpeg");
+}
+/* ---------- Chat bubbles using the theme variables ---------- */
+/* If your chat bubbles use Tailwind utility classes directly, you can
+   instead apply these as arbitrary values, e.g.:
+   className="bg-[var(--chat-bubble-user)] text-[var(--chat-bubble-user-text)]" */
+
+.chat-bubble-user {
+  background-color: var(--chat-bubble-user);
+  color: var(--chat-bubble-user-text);
+}
+
+.chat-bubble-bot {
+  background-color: var(--chat-bubble-bot);
+  color: var(--chat-bubble-bot-text);
+}
+
+.chat-panel {
+  background-color: var(--chat-panel);
+  border-color: var(--chat-border);
+}
